@@ -1559,3 +1559,6 @@ button:focus-visible {
 @media (min-width: 1001px) {
   body > nav.mobile { display: none !important; }
 }
+
+/* No active announcement: ensure old banner markup remains hidden even with cached HTML. */
+.banner, body > .banner { display: none !important; }

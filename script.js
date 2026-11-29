@@ -1,6 +1,6 @@
 const SITE_BANNER = {
-  enabled: true,
-  message: "Reduced hours today, Saturday, November 28: Open 10:00 AM–2:30 PM CST.",
+  enabled: false,
+  message: "",
   linkText: "",
   link: "#"
 };
@@ -176,6 +176,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     updatedText.textContent =
-      "Site last updated: Saturday, November 28th around 9:30 AM CST.";
+      "Site last updated: Sunday, November 29th around 10:05 AM CST.";
   }
 });

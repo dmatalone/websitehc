@@ -1,6 +1,6 @@
 const SITE_BANNER = {
   enabled: true,
-  message: "Christmas Holiday Closure: Hollywood Cinema will be closed December 24–30, 2026, for Christmas and employee time off. Happy Holidays!",
+  message: "Christmas Holiday Closure: Hollywood Cinema will be closed December 24–30, 2026, for Christmas and employee time off. Have a safe and healthy holiday season!",
   endAt: "2026-12-31T00:00:00-06:00"
 };
 

@@ -1562,3 +1562,7 @@ button:focus-visible {
 
 /* No active announcement: ensure old banner markup remains hidden even with cached HTML. */
 .banner, body > .banner { display: none !important; }
+
+/* Christmas closure notice — visible above navigation through December 30, 2026. */
+body > .banner, .banner { display: block !important; background: #141414; color: #fff; }
+.banner .banner-inner { padding: 12px 22px; min-height: 48px; text-align: center; line-height: 1.45; font-weight: 700; }

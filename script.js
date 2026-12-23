@@ -1,31 +1,32 @@
 const SITE_BANNER = {
-  enabled: false,
-  message: "",
-  linkText: "",
-  link: "#"
+  enabled: true,
+  message: "Christmas Holiday Closure: Hollywood Cinema will be closed December 24–30, 2026, for Christmas and employee time off. Happy Holidays!",
+  endAt: "2026-12-31T00:00:00-06:00"
 };
 
 window.addEventListener("DOMContentLoaded", () => {
-  const banner = document.querySelector(".banner");
-
-  if (banner) {
-    if (!SITE_BANNER.enabled) {
-      banner.remove();
-    } else {
-      const bannerText = banner.querySelector("[data-banner-text]");
-      const bannerLink = banner.querySelector("[data-banner-link]");
-
-      if (bannerText) {
-        bannerText.textContent = SITE_BANNER.message;
-      }
-
-      if (bannerLink) {
-        bannerLink.textContent = SITE_BANNER.linkText;
-        bannerLink.href = SITE_BANNER.link;
-        bannerLink.target = "_blank";
-        bannerLink.rel = "noopener noreferrer";
-      }
+  const shouldShowBanner = SITE_BANNER.enabled && Date.now() < new Date(SITE_BANNER.endAt).getTime();
+  let banner = document.querySelector(".banner");
+  if (shouldShowBanner) {
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.className = "banner";
+      const bannerInner = document.createElement("div");
+      bannerInner.className = "banner-inner";
+      const bannerText = document.createElement("span");
+      bannerText.setAttribute("data-banner-text", "");
+      bannerInner.appendChild(bannerText);
+      banner.appendChild(bannerInner);
+      const header = document.querySelector(".header");
+      if (header) header.before(banner);
+      else document.body.prepend(banner);
     }
+    const bannerText = banner.querySelector("[data-banner-text]");
+    if (bannerText) bannerText.textContent = SITE_BANNER.message;
+    const oldLink = banner.querySelector("[data-banner-link]");
+    if (oldLink) oldLink.remove();
+  } else if (banner) {
+    banner.remove();
   }
 
   const menuBtn = document.querySelector(".menu-btn");
@@ -176,6 +177,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     updatedText.textContent =
-      "Site last updated: Sunday, November 29th around 10:05 AM CST.";
+      "Site last updated: Wednesday, December 23rd around 9:40 AM CST.";
   }
 });

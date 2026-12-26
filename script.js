@@ -177,6 +177,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     updatedText.textContent =
-      "Site last updated: Wednesday, December 23rd around 9:40 AM CST.";
+      "Site last updated: Saturday, December 26th around 8:50 AM CST.";
   }
 });
